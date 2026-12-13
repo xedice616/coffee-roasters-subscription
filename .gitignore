@@ -1,0 +1,6 @@
+# Design file must not be shared publicly (see README.md)
+*.fig
+
+# OS junk
+.DS_Store
+__MACOSX/
