@@ -1,0 +1,338 @@
+/* ==========================================================================
+   About Us page only. Mobile styles first, then tablet (48em) and desktop (75em).
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+
+/* In the mobile design this page has more space under the header */
+.about-hero {
+  padding-top: var(--space-200);
+}
+
+.about-hero__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 25rem; /* 400px */
+  padding: var(--space-600) 1.25rem;
+  overflow: hidden;
+  border-radius: 0.625rem;
+  background-color: var(--color-dark);
+}
+
+.about-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 40% black layer over the photo */
+.about-hero__box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / 0.4);
+}
+
+.about-hero__content {
+  position: relative;
+  z-index: 1; /* above the dark layer */
+  max-width: 27.8125rem; /* 445px */
+  text-align: center;
+  color: var(--color-cream);
+}
+
+.about-hero__title {
+  margin-bottom: var(--space-300);
+  font-size: 1.75rem; /* 28px */
+  line-height: 1.2;
+}
+
+/* ---------- Our commitment ---------- */
+
+.about-column {
+  width: 100%;
+  max-width: calc(69.375rem + 2 * var(--page-gutter)); /* 1110px column */
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.commitment {
+  margin-top: var(--space-1000);
+  text-align: center;
+}
+
+.commitment__image {
+  width: 100%;
+  height: 25rem; /* 400px */
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.commitment__content {
+  margin-top: var(--space-600);
+}
+
+.commitment__title {
+  margin-bottom: 1.25rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.commitment__text {
+  opacity: 0.8;
+}
+
+/* ---------- Uncompromising quality ---------- */
+
+.quality {
+  margin-top: var(--space-1000);
+}
+
+.quality__inner {
+  position: relative;
+}
+
+/* The photo sits on top and overlaps the dark box */
+.quality__image {
+  position: relative;
+  z-index: 1;
+  width: min(17.5rem, 100% - 4rem); /* 280px */
+  height: 9.75rem; /* 156px */
+  margin-inline: auto;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* Same dark textured color as "Why choose us" on the Home page */
+.quality__box {
+  margin-top: -4.625rem; /* 74px overlap */
+  padding: 7rem 1.25rem var(--space-500);
+  border-radius: 0.625rem;
+  text-align: center;
+  color: var(--color-cream);
+  background:
+    linear-gradient(rgb(40 50 63 / 0.94), rgb(40 50 63 / 0.94)),
+    url("../assets/images/paper-texture.webp") center / cover;
+}
+
+.quality__title {
+  margin-bottom: var(--space-400);
+  font-size: 2rem;
+  line-height: 1.4;
+}
+
+.quality__text {
+  opacity: 0.8;
+}
+
+/* ---------- Our headquarters ---------- */
+
+.headquarters {
+  width: 100%;
+  max-width: calc(65.4375rem + 2 * var(--page-gutter)); /* 1047px column */
+  margin-inline: auto;
+  margin-top: var(--space-1000);
+  padding-inline: var(--page-gutter);
+  text-align: center;
+}
+
+.headquarters__title {
+  font-size: var(--size-h4);
+  line-height: 1.5;
+  color: var(--color-grey);
+}
+
+.headquarters__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+  margin-top: var(--space-800);
+}
+
+.location img {
+  margin: 0 auto var(--space-400);
+}
+
+.location + .location img {
+  margin-bottom: var(--space-500); /* the other two maps have more room */
+}
+
+.location__name {
+  margin-bottom: var(--space-300);
+  line-height: 1.125;
+}
+
+.location__address {
+  font-style: normal;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 48em) {
+  /* Hero */
+  .about-hero {
+    padding-top: 0;
+  }
+
+  .about-hero__box {
+    justify-content: flex-start;
+    padding: var(--space-600);
+  }
+
+  .about-hero__content {
+    text-align: left;
+  }
+
+  .about-hero__title {
+    font-size: 2rem; /* 32px */
+    line-height: 1.4;
+  }
+
+  /* Commitment: image left, text right */
+  .commitment {
+    display: flex;
+    align-items: center;
+    gap: var(--space-600);
+    margin-top: var(--space-1200);
+    text-align: left;
+  }
+
+  .commitment picture {
+    flex: 0 0 17.5rem; /* 280px */
+  }
+
+  .commitment__image {
+    height: 32.5rem; /* 520px */
+  }
+
+  .commitment__content {
+    margin-top: 0;
+  }
+
+  .commitment__title {
+    margin-bottom: var(--space-400);
+    font-size: 2.5rem; /* 40px */
+  }
+
+  /* Quality */
+  .quality {
+    margin-top: var(--space-1200);
+  }
+
+  .quality__image {
+    width: min(35.8125rem, 100% - 4rem); /* 573px */
+    height: 18.75rem; /* 300px */
+  }
+
+  .quality__box {
+    margin-top: -4.75rem; /* 76px overlap */
+    padding: 8.75rem var(--space-600) var(--space-800);
+  }
+
+  .quality__content {
+    max-width: 33.75rem; /* 540px */
+    margin-inline: auto;
+  }
+
+  .quality__title {
+    margin-bottom: var(--space-300);
+  }
+
+  /* Headquarters: three columns spread across the width */
+  .headquarters {
+    margin-top: var(--space-1200);
+    margin-bottom: var(--space-200);
+    text-align: left;
+  }
+
+  .headquarters__list {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .location img {
+    margin: 0 0 var(--space-500);
+  }
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 75em) {
+  .commitment,
+  .quality,
+  .headquarters {
+    margin-top: 8.75rem; /* 140px */
+  }
+
+  .headquarters {
+    margin-bottom: 0;
+  }
+
+  /* Hero */
+  .about-hero__box {
+    min-height: 28.125rem; /* 450px */
+    padding-inline: var(--space-1000);
+  }
+
+  .about-hero__title {
+    font-size: 2.5rem; /* 40px */
+    line-height: 1.2;
+  }
+
+  /* Commitment */
+  .commitment {
+    justify-content: space-between;
+  }
+
+  .commitment picture {
+    flex: 0 1 27.8125rem; /* 445px */
+  }
+
+  .commitment__content {
+    flex: 0 1 33.75rem; /* 540px */
+  }
+
+  /* Quality: photo on the right, sticking out above the dark box.
+     Percentages keep the proportions of the 1280px design. */
+  .quality__image {
+    position: absolute;
+    top: 0;
+    right: 6.6%;
+    width: 34.8%; /* 445px */
+    height: 29.625rem; /* 474px */
+  }
+
+  .quality__box {
+    min-height: 27.125rem; /* 434px */
+    margin-top: 0;
+    padding: 7rem var(--space-1000) var(--space-800);
+    text-align: left;
+  }
+
+  /* the box starts 88px below the top of the photo */
+  .quality__inner {
+    padding-top: 5.5rem;
+  }
+
+  .quality__content {
+    max-width: min(33.75rem, 48%);
+    margin-inline: 0;
+  }
+
+  .quality__title {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: var(--space-400);
+  }
+
+  /* Headquarters */
+  .headquarters__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-1200);
+  }
+}

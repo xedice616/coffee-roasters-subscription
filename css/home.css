@@ -1,0 +1,463 @@
+/* ==========================================================================
+   Home page only. Mobile styles first, then tablet (48em) and desktop (75em).
+   ========================================================================== */
+
+/* Narrow column (1110px on desktop) used by two sections */
+.home-inner {
+  width: 100%;
+  max-width: calc(69.375rem + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* ---------- Hero ---------- */
+
+/* In the mobile design there is a little more space under the header */
+.hero {
+  padding-top: var(--space-100);
+}
+
+.hero__box {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 31.625rem; /* 506px */
+  padding: var(--space-1200) var(--space-300) var(--space-800);
+  overflow: hidden;
+  border-radius: 0.625rem;
+  background-color: var(--color-dark);
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dark layer over the photo (only the mobile design has it) */
+.hero__box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / 0.6);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1; /* above the dark layer */
+  text-align: center;
+  color: var(--color-cream);
+}
+
+.hero__title {
+  max-width: 7em; /* breaks after "coffee" */
+  margin-inline: auto;
+  font-size: min(var(--size-h1), 11vw); /* smaller on very narrow phones */
+}
+
+.hero__text {
+  margin-block: var(--space-400) var(--space-500);
+  opacity: 0.8;
+}
+
+.hero .btn:focus-visible {
+  outline-color: var(--color-orange);
+}
+
+/* ---------- Our collection ---------- */
+
+.collection {
+  margin-top: var(--space-1000);
+}
+
+.collection__title {
+  font-size: 2.5rem;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-grey);
+  /* the letters fade into the page background */
+  background: linear-gradient(var(--color-grey), var(--color-cream));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.collection__list {
+  position: relative; /* lets the bags overlap the big title */
+  display: grid;
+  gap: var(--space-400);
+}
+
+.coffee {
+  text-align: center;
+}
+
+.coffee__image {
+  width: 15.875rem; /* 254px */
+  margin-inline: auto;
+}
+
+.coffee__name {
+  margin: var(--space-300) 0 var(--space-200);
+  font-size: var(--size-h4);
+  line-height: 1.5;
+}
+
+/* ---------- Why choose us ---------- */
+
+.why {
+  margin-top: var(--space-1000);
+}
+
+.why__inner {
+  position: relative;
+  padding-top: var(--space-800);
+}
+
+/* Dark textured box behind the text and the top of the cards.
+   This section is darker than --color-dark in the design. */
+.why__inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36.0625rem; /* 577px */
+  border-radius: 0.625rem;
+  background:
+    linear-gradient(rgb(40 50 63 / 0.94), rgb(40 50 63 / 0.94)),
+    url("../assets/images/paper-texture.webp") center / cover;
+}
+
+.why__intro,
+.why__list {
+  position: relative; /* keeps them above the dark box */
+}
+
+.why__intro {
+  max-width: 33.75rem; /* 540px */
+  margin-inline: auto;
+  padding-inline: var(--space-200);
+  text-align: center;
+  color: var(--color-cream);
+}
+
+.why__title {
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.why__text {
+  margin-top: var(--space-400);
+  padding-inline: var(--space-200); /* same line breaks as the mobile design */
+  opacity: 0.8;
+}
+
+.why__list {
+  display: grid;
+  gap: var(--space-300);
+  max-width: 17.5rem; /* 280px */
+  margin: var(--space-800) auto 0;
+}
+
+.benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-300);
+  padding: var(--space-300) 1.25rem;
+  text-align: center;
+  color: var(--color-cream);
+  background-color: var(--color-teal);
+  border-radius: var(--radius);
+}
+
+.benefit__icon {
+  width: 3.75rem; /* 60px */
+}
+
+.benefit__icon--wide {
+  width: 4.5rem; /* 72px */
+}
+
+.benefit__title {
+  margin-bottom: 0.75rem;
+  font-size: var(--size-h4);
+  line-height: 1.5;
+}
+
+/* ---------- How it works ---------- */
+
+.how {
+  margin-top: var(--space-1000);
+  text-align: center;
+}
+
+.how__title {
+  font-size: var(--size-h4);
+  line-height: 1.5;
+  color: var(--color-grey);
+}
+
+.how__list {
+  display: grid;
+  gap: var(--space-500);
+  margin: var(--space-800) 0 var(--space-500);
+}
+
+.step__number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 4.5rem; /* 72px */
+  font-weight: 900;
+  line-height: 1;
+  color: var(--color-orange);
+}
+
+.step__title {
+  margin-block: var(--space-300);
+  line-height: 1.125;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 48em) {
+  /* Hero */
+  .hero {
+    padding-top: 0;
+  }
+
+  .hero__box {
+    justify-content: flex-start;
+    min-height: 31.5rem; /* 504px */
+    padding: var(--space-1200) var(--space-600) var(--space-800);
+  }
+
+  .hero__box::after {
+    display: none;
+  }
+
+  .hero__image {
+    object-position: right center;
+  }
+
+  .hero__content {
+    max-width: 26.25rem; /* 420px */
+    text-align: left;
+  }
+
+  .hero__title {
+    margin-inline: 0;
+  }
+
+  .hero__text {
+    margin-block: var(--space-400) var(--space-600);
+  }
+
+  /* Collection: one row per coffee, image on the left */
+  .collection__title {
+    font-size: min(11.375rem, 14.5vw); /* 112px at 768px */
+  }
+
+  .collection__list {
+    gap: var(--space-300);
+    margin-top: -4.5rem;
+    /* 0 at 768px, centers the rows on wider tablets */
+    padding-left: max(0px, (100% - 44rem) / 2);
+  }
+
+  .coffee {
+    display: flex;
+    align-items: center;
+    gap: var(--space-400);
+    text-align: left;
+  }
+
+  .coffee__image {
+    margin-inline: 0;
+  }
+
+  .coffee > div {
+    max-width: 18.75rem; /* 300px */
+  }
+
+  .coffee__name {
+    margin-top: 0;
+    margin-bottom: var(--space-300);
+  }
+
+  /* Why choose us: cards become horizontal */
+  .why__text {
+    padding-inline: 0;
+  }
+
+  .why__title {
+    line-height: 1.2;
+  }
+
+  .why__list {
+    max-width: 35.8125rem; /* 573px */
+  }
+
+  .benefit {
+    flex-direction: row;
+    gap: var(--space-600);
+    min-height: 11.75rem; /* 188px */
+    padding: var(--space-500) var(--space-600);
+    text-align: left;
+  }
+
+  .benefit__icon,
+  .benefit__icon--wide {
+    flex-shrink: 0;
+  }
+
+  .benefit__title {
+    margin-bottom: 1.25rem;
+  }
+
+  /* How it works: three columns with a timeline */
+  .how {
+    text-align: left;
+  }
+
+  .how__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: var(--space-1000);
+    margin-bottom: var(--space-800);
+  }
+
+  .step {
+    position: relative;
+    padding-top: 6.9375rem; /* room for the circle: 31px + 80px */
+  }
+
+  .step__title {
+    margin-block: var(--space-500);
+  }
+
+  /* circle */
+  .step::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 1.9375rem; /* 31px */
+    height: 1.9375rem;
+    border: 2px solid var(--color-teal);
+    border-radius: 50%;
+    background-color: var(--color-cream);
+  }
+
+  /* line to the next circle: column width + grid gap */
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 0.90625rem;
+    left: 0;
+    width: calc(100% + 1.25rem);
+    height: 2px;
+    background-color: var(--color-orange);
+  }
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 75em) {
+  .collection,
+  .why,
+  .how {
+    margin-top: 8.75rem; /* 140px */
+  }
+
+  /* Hero */
+  .hero__box {
+    min-height: 36.5rem; /* 584px */
+    padding: 7rem var(--space-1000) var(--space-800);
+  }
+
+  .hero__content {
+    max-width: 30.8125rem; /* 493px */
+  }
+
+  /* Collection: four columns */
+  .collection__title {
+    padding-top: 0.625rem;
+  }
+
+  .collection__list {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-400);
+    margin-top: -4rem;
+    padding-left: 0;
+  }
+
+  .coffee {
+    display: block;
+    text-align: center;
+  }
+
+  .coffee__image {
+    margin-inline: auto;
+  }
+
+  .coffee > div {
+    max-width: none;
+  }
+
+  .coffee__name {
+    margin: var(--space-600) 0 var(--space-300);
+  }
+
+  /* Why choose us */
+  .why__inner {
+    padding-top: var(--space-1200);
+  }
+
+  .why__intro {
+    padding-inline: 0;
+  }
+
+  .why__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-400);
+    max-width: 69.375rem; /* 1110px */
+    padding-inline: 0;
+  }
+
+  .benefit {
+    flex-direction: column;
+    gap: var(--space-600);
+    min-height: 22.125rem; /* 354px */
+    padding: var(--space-600) var(--space-400);
+    text-align: center;
+  }
+
+  .benefit__icon,
+  .benefit__icon--wide {
+    width: 4.5rem;
+  }
+
+  .benefit__title {
+    margin-bottom: var(--space-300);
+  }
+
+  /* How it works */
+  .how__list {
+    grid-template-columns: repeat(3, minmax(0, 17.8125rem)); /* 285px */
+    gap: var(--space-1200);
+  }
+
+  .step::after {
+    display: block;
+  }
+
+  .step:not(:last-child)::after {
+    width: calc(100% + var(--space-1200));
+  }
+}

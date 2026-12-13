@@ -1,0 +1,672 @@
+/* ==========================================================================
+   Create Your Plan page only.
+   Mobile styles first, then tablet (48em) and desktop (75em).
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+
+.plan-hero {
+  padding-top: var(--space-200);
+}
+
+.plan-hero__box {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 20.25rem; /* 324px */
+  padding: var(--space-1000) var(--space-300) var(--space-600);
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background-color: var(--color-dark);
+}
+
+.plan-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dark layer over the photo (only the mobile design has it) */
+.plan-hero__box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgb(52 62 76 / 0.5);
+}
+
+.plan-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 27.8125rem; /* 445px */
+  text-align: center;
+  color: var(--color-cream);
+}
+
+.plan-hero__title {
+  margin-bottom: 1.25rem;
+}
+
+.plan-hero__text {
+  opacity: 0.8;
+}
+
+/* ---------- Dark textured boxes ---------- */
+
+/* Same darker color as the Home and About pages */
+.steps__box,
+.summary__box,
+.modal__header {
+  color: var(--color-cream);
+  background:
+    linear-gradient(rgb(40 50 63 / 0.94), rgb(40 50 63 / 0.94)),
+    url("../assets/images/paper-texture.webp") center / cover;
+}
+
+/* ---------- How it works ---------- */
+
+.steps {
+  margin-top: var(--space-800);
+}
+
+.steps__box {
+  padding: var(--space-600) var(--space-200);
+}
+
+.steps__list {
+  display: grid;
+  gap: var(--space-500);
+  text-align: center;
+}
+
+.steps__number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 4.5rem; /* 72px */
+  font-weight: 900;
+  line-height: 1;
+  color: var(--color-orange);
+}
+
+.steps__title {
+  margin-block: var(--space-300);
+  line-height: 1.125;
+}
+
+/* ---------- Builder layout ---------- */
+
+.builder {
+  width: 100%;
+  max-width: calc(69.375rem + 2 * var(--page-gutter)); /* 1110px column */
+  margin-inline: auto;
+  margin-top: var(--space-800);
+  padding-inline: var(--page-gutter);
+}
+
+/* ---------- Section list ---------- */
+
+/* On mobile and tablet the list sits above the questions */
+.builder__nav {
+  margin-bottom: var(--space-800);
+}
+
+.builder__nav-list li + li {
+  border-top: 1px solid rgb(132 136 144 / 0.25);
+}
+
+.builder__link {
+  display: flex;
+  gap: var(--space-300);
+  padding-block: 1.25rem;
+  font-family: var(--font-heading);
+  font-size: var(--size-h4);
+  font-weight: 900;
+  line-height: 1.5;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+
+.builder__number {
+  color: var(--color-grey);
+}
+
+.builder__link:hover,
+.builder__link:focus-visible,
+.builder__link[aria-current="step"] {
+  opacity: 1;
+}
+
+.builder__link[aria-current="step"] .builder__number {
+  color: var(--color-teal);
+}
+
+.builder__nav-list li:first-child .builder__link {
+  padding-top: 0;
+}
+
+.builder__nav-list li:last-child .builder__link {
+  padding-bottom: 0;
+}
+
+/* ---------- Questions ---------- */
+
+.question + .question {
+  margin-top: var(--space-400);
+}
+
+.question {
+  scroll-margin-top: var(--space-300);
+}
+
+.question__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+  list-style: none; /* removes the default triangle */
+  cursor: pointer;
+}
+
+.question__header::-webkit-details-marker {
+  display: none;
+}
+
+.question__title {
+  font-size: 1.75rem; /* 28px */
+  line-height: 1.2;
+  color: var(--color-grey);
+  transition: color 0.2s;
+}
+
+.question__header:hover .question__title {
+  color: var(--color-dark);
+}
+
+.question__icon {
+  flex-shrink: 0;
+  width: 1.125rem; /* 18px */
+  height: 0.75rem;
+  background: url("../assets/icons/arrow-down.svg") center / contain no-repeat;
+}
+
+.question[open] .question__icon {
+  background-image: url("../assets/icons/arrow-up.svg");
+}
+
+.question__body {
+  border: none;
+  min-width: 0;
+  padding-top: var(--space-300);
+}
+
+/* Grind question when "Capsule" is chosen */
+.question.is-disabled {
+  opacity: 0.4;
+}
+
+.question.is-disabled .question__header {
+  cursor: not-allowed;
+}
+
+.question.is-disabled .question__header:hover .question__title {
+  color: var(--color-grey);
+}
+
+/* First unanswered question after pressing the button */
+.question.is-missing .question__title {
+  color: var(--color-dark);
+}
+
+/* ---------- Option cards ---------- */
+
+.options {
+  display: grid;
+  gap: var(--space-200);
+}
+
+.option {
+  display: flex;
+  cursor: pointer;
+}
+
+.option__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+  width: 100%;
+  min-height: 9rem; /* 144px */
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background-color: var(--color-beige);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.option__title {
+  font-family: var(--font-heading);
+  font-size: var(--size-h4);
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.option:hover .option__card {
+  background-color: var(--color-orange);
+}
+
+/* Native radio state, styled like the selected card in the design */
+.option__input:checked + .option__card {
+  color: var(--color-cream);
+  background-color: var(--color-teal);
+}
+
+.option__input:focus-visible + .option__card {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 4px;
+}
+
+/* ---------- Order summary ---------- */
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-400);
+  margin-top: var(--space-800);
+}
+
+.summary__box {
+  align-self: stretch;
+  padding: var(--space-600) var(--space-300);
+  border-radius: 0.625rem;
+}
+
+.summary__label {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  font-weight: 400;
+  line-height: 1.6;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.summary__text,
+.modal__summary {
+  font-family: var(--font-heading);
+  font-size: var(--size-h4);
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.summary__text {
+  margin-top: var(--space-100);
+}
+
+.summary__note {
+  margin-top: var(--space-200);
+}
+
+.summary__error {
+  align-self: stretch;
+  color: var(--color-dark);
+  font-weight: 700;
+}
+
+.summary__error:empty {
+  display: none;
+}
+
+/* Looks disabled until everything is answered, but can still be clicked
+   so that it can point to the missing question */
+.summary__button.is-incomplete,
+.summary__button.is-incomplete:hover {
+  color: var(--color-cream);
+  background-color: var(--color-disabled);
+}
+
+/* The selected words */
+.value {
+  color: var(--color-teal);
+}
+
+/* ---------- Modal ---------- */
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.modal {
+  width: min(33.75rem, 100% - 4rem); /* 540px */
+  max-height: calc(100% - 2rem);
+  margin: auto; /* the reset removes the default centering */
+  overflow-y: auto;
+  border: none;
+  border-radius: var(--radius);
+  color: var(--color-dark);
+  background-color: var(--color-cream);
+}
+
+.modal::backdrop {
+  background-color: rgb(52 62 76 / 0.7);
+}
+
+.modal__header {
+  position: relative; /* for the close button */
+  padding: var(--space-300) 3.5rem var(--space-300) var(--space-200);
+}
+
+.modal__close {
+  position: absolute;
+  top: 50%;
+  right: var(--space-100);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: translateY(-50%);
+}
+
+/* turns the dark icon white without editing the SVG file */
+.modal__close img {
+  filter: brightness(0) invert(1);
+}
+
+.modal__close:hover {
+  opacity: 0.7;
+}
+
+.modal__close:focus-visible {
+  outline-color: var(--color-orange);
+  outline-offset: 0;
+}
+
+.modal__confirmation {
+  margin-top: var(--space-200);
+  font-weight: 700;
+}
+
+.modal__confirmation:empty {
+  display: none;
+}
+
+.modal__title {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.modal__content {
+  padding: var(--space-300) var(--space-200);
+}
+
+.modal__summary {
+  margin-bottom: 1.25rem;
+  color: var(--color-grey);
+}
+
+.modal__footer {
+  margin-top: var(--space-600);
+}
+
+/* On mobile the price is shown inside the button */
+.modal__price {
+  display: none;
+}
+
+.modal__button {
+  width: 100%;
+  padding-inline: var(--space-100);
+  font-size: min(var(--size-h5), 5vw); /* stays on one line at 320px */
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 48em) {
+  /* Hero */
+  .plan-hero {
+    padding-top: 0;
+  }
+
+  .plan-hero__box {
+    justify-content: flex-start;
+    min-height: 28.875rem; /* 462px */
+    padding: 8.75rem var(--space-600) var(--space-800);
+  }
+
+  .plan-hero__box::after {
+    display: none;
+  }
+
+  .plan-hero__content {
+    text-align: left;
+  }
+
+  .plan-hero__title {
+    margin-bottom: var(--space-400);
+    font-size: 4.5rem; /* 72px on tablet too */
+  }
+
+  /* How it works: three columns with a timeline */
+  .steps {
+    margin-top: var(--space-1000);
+  }
+
+  .steps__box {
+    padding: var(--space-800) var(--space-400);
+  }
+
+  .steps__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-400);
+    text-align: left;
+  }
+
+  .steps__item {
+    position: relative;
+    padding-top: 5.9375rem; /* circle 31px + 64px */
+  }
+
+  /* circle */
+  .steps__item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.9375rem;
+    height: 1.9375rem;
+    border: 2px solid var(--color-teal);
+    border-radius: 50%;
+  }
+
+  /* line between two circles: column width + grid gap - circle */
+  .steps__item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 0.90625rem;
+    left: 1.9375rem;
+    width: calc(100% + var(--space-400) - 1.9375rem);
+    height: 2px;
+    background-color: var(--color-orange);
+  }
+
+  /* Builder */
+  .builder {
+    margin-top: var(--space-1000);
+  }
+
+  /* Questions */
+  .question + .question {
+    margin-top: var(--space-600);
+  }
+
+  .question__title {
+    font-size: 2.5rem; /* 40px */
+  }
+
+  .question__body {
+    padding-top: var(--space-400);
+  }
+
+  .options {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-300);
+  }
+
+  .option__card {
+    min-height: 10.625rem; /* 170px */
+  }
+
+  /* Summary */
+  .summary {
+    align-items: flex-end;
+  }
+
+  .summary__box {
+    padding: var(--space-600);
+  }
+
+  /* Modal */
+  .modal__header {
+    padding: 2.75rem 4.5rem var(--space-600) var(--space-600);
+  }
+
+  .modal__close {
+    right: var(--space-300);
+  }
+
+  .modal__title {
+    font-size: 2.5rem;
+  }
+
+  .modal__content {
+    padding: var(--space-600);
+  }
+
+  .modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-200);
+  }
+
+  .modal__price {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 900;
+  }
+
+  .modal__button {
+    width: auto;
+    padding-inline: var(--space-400);
+    font-size: var(--size-h5);
+  }
+
+  .modal__button-price {
+    display: none;
+  }
+}
+
+/* ---------- Footer on this page ---------- */
+
+/* The mobile and tablet designs stack a larger footer here */
+@media (max-width: 74.99em) {
+  .site-footer__inner {
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-400) var(--space-100);
+  }
+
+  .site-footer__logo img {
+    width: 14.8125rem; /* 237px */
+  }
+
+  .footer-nav__list {
+    gap: var(--space-200) clamp(1rem, 20vw - 2.5rem, 2rem);
+  }
+
+  .social-list {
+    gap: var(--space-300);
+  }
+
+  .social-list__link svg {
+    width: 1.5rem; /* 24px */
+    height: 1.5rem;
+  }
+}
+
+@media (max-width: 47.99em) {
+  .site-footer {
+    padding-top: var(--space-800);
+  }
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 75em) {
+  .steps,
+  .builder {
+    margin-top: 8.75rem; /* 140px */
+  }
+
+  /* Hero */
+  .plan-hero__box {
+    padding-inline: var(--space-1000);
+  }
+
+  /* How it works */
+  .steps__box {
+    padding: var(--space-1200) var(--space-1000);
+  }
+
+  .steps__list {
+    grid-template-columns: repeat(3, minmax(0, 17.8125rem)); /* 285px */
+    gap: var(--space-1200);
+  }
+
+  .steps__item:not(:last-child)::after {
+    width: calc(100% + var(--space-1200) - 1.9375rem);
+  }
+
+  .steps__title {
+    margin-block: var(--space-500);
+  }
+
+  /* Builder: list on the left, questions on the right */
+  .builder {
+    display: grid;
+    grid-template-columns: 15.75rem minmax(0, 1fr); /* 252px */
+    align-items: start;
+    gap: 8rem; /* 128px */
+  }
+
+  .builder__nav {
+    margin-bottom: 0;
+  }
+
+  .builder__link {
+    padding-block: var(--space-300);
+  }
+
+  .question + .question {
+    margin-top: var(--space-1000);
+  }
+
+  .question__body {
+    padding-top: var(--space-600);
+  }
+
+  .option__card {
+    gap: var(--space-300);
+    min-height: 12.625rem; /* 202px */
+    padding: var(--space-400) var(--space-300);
+  }
+
+  .summary {
+    gap: var(--space-600);
+    margin-top: var(--space-1000);
+  }
+
+  .summary__box {
+    padding-inline: var(--space-800);
+  }
+}

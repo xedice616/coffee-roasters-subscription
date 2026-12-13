@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Base styles: fonts, variables, reset, typography and global layout.
+   Load this file first on every page.
+   ========================================================================== */
+
+/* @import must stay above all other rules.
+   "opsz" (optical size) makes large Fraunces headings match the design. */
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&family=Fraunces:opsz,wght@9..144,900&display=swap");
+
+/* ---------- Custom properties ---------- */
+
+:root {
+  /* Colors */
+  --color-dark: #343e4c;
+  --color-grey: #848990;
+  --color-cream: #fefcf6;
+  --color-beige: #f4f1eb;
+  --color-teal: #0e8684;
+  --color-teal-light: #66d2cf;
+  --color-orange: #fdd6ba;
+  --color-disabled: #e2dedb; /* disabled button in the design */
+  --color-white: #ffffff;
+
+  /* Fonts */
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body: "Barlow", Arial, sans-serif;
+
+  /* Font sizes (mobile first, updated in the media queries below) */
+  --size-h1: 2.5rem;    /* 40px */
+  --size-h2: 1.75rem;   /* 28px */
+  --size-h3: 2rem;      /* 32px */
+  --size-h4: 1.5rem;    /* 24px */
+  --size-h5: 1.125rem;  /* 18px */
+  --size-body: 1rem;    /* 16px */
+  --size-small: 0.75rem; /* 12px */
+  --line-h2: 1.2;
+
+  /* Spacing */
+  --space-100: 0.5rem;  /* 8px */
+  --space-200: 1rem;    /* 16px */
+  --space-300: 1.5rem;  /* 24px */
+  --space-400: 2rem;    /* 32px */
+  --space-500: 2.5rem;  /* 40px */
+  --space-600: 3rem;    /* 48px */
+  --space-800: 4rem;    /* 64px */
+  --space-1000: 5rem;   /* 80px */
+  --space-1200: 6rem;   /* 96px */
+
+  /* Layout */
+  --container-width: 80rem; /* 1280px */
+  --page-gutter: 1rem;      /* 16px */
+  --radius: 0.5rem;         /* 8px */
+}
+
+/* Tablet */
+@media (min-width: 48em) {
+  :root {
+    --size-h1: 3rem; /* 48px */
+    --size-h2: 2rem; /* 32px */
+    --line-h2: 1.4;
+    --page-gutter: 2rem; /* 32px */
+  }
+}
+
+/* Desktop */
+@media (min-width: 75em) {
+  :root {
+    --size-h1: 4.5rem; /* 72px */
+    --size-h2: 2.5rem; /* 40px */
+    --line-h2: 1.2;
+    --page-gutter: 5rem; /* 80px */
+  }
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+}
+
+/* ---------- Typography ---------- */
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-dark);
+  background-color: var(--color-cream);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--size-h1);
+  line-height: 1;
+}
+
+h2 {
+  font-size: var(--size-h2);
+  line-height: var(--line-h2);
+}
+
+h3 {
+  font-size: var(--size-h3);
+  line-height: 1.15;
+}
+
+h4 {
+  font-size: var(--size-h4);
+  line-height: 1.5;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+/* ---------- Global layout ---------- */
+
+body {
+  min-width: 20rem; /* 320px */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keeps the footer at the bottom on short pages */
+main {
+  flex: 1;
+}
+
+/* Centers the page content and keeps the side gutters */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-width) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* ---------- Accessibility helpers ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 4px;
+}
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

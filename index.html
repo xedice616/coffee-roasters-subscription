@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffeeroasters | Great coffee made simple</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header container">
+    <a class="site-header__logo" href="index.html">
+      <img src="assets/icons/logo.svg" alt="Coffeeroasters home" width="237" height="24">
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <img src="assets/icons/hamburger.svg" alt="" width="16" height="15">
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html" aria-current="page">Home</a></li>
+        <li><a class="site-nav__link" href="about.html">About Us</a></li>
+        <li><a class="site-nav__link" href="create-plan.html">Create Your Plan</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__box">
+        <picture>
+          <source media="(min-width: 75em)" srcset="assets/images/hero-home-desktop.webp">
+          <source media="(min-width: 48em)" srcset="assets/images/hero-home-tablet.webp">
+          <img class="hero__image" src="assets/images/hero-home-mobile.webp" alt="">
+        </picture>
+
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title">Great coffee made simple.</h1>
+          <p class="hero__text">
+            Start your mornings with the world’s best coffees. Try our expertly curated artisan
+            coffees from our best roasters delivered directly to your door, at your schedule.
+          </p>
+          <a class="btn" href="create-plan.html">Create your plan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our collection -->
+    <section class="collection home-inner" aria-labelledby="collection-title">
+      <h2 class="collection__title" id="collection-title">our collection</h2>
+
+      <ul class="collection__list">
+        <li class="coffee">
+          <img class="coffee__image" src="assets/images/coffee-gran-espresso.webp" alt="Bag of Gran Espresso coffee" width="254" height="193">
+          <div>
+            <h3 class="coffee__name">Gran Espresso</h3>
+            <p>Light and flavorful blend with cocoa and black pepper for an intense experience.</p>
+          </div>
+        </li>
+        <li class="coffee">
+          <img class="coffee__image" src="assets/images/coffee-planalto.webp" alt="Bag of Planalto coffee" width="254" height="193">
+          <div>
+            <h3 class="coffee__name">Planalto</h3>
+            <p>Brazilian dark roast with rich and velvety body, and hints of fruits and nuts.</p>
+          </div>
+        </li>
+        <li class="coffee">
+          <img class="coffee__image" src="assets/images/coffee-piccollo.webp" alt="Bag of Piccollo coffee" width="254" height="193">
+          <div>
+            <h3 class="coffee__name">Piccollo</h3>
+            <p>Mild and smooth blend featuring notes of toasted almond and dried cherry.</p>
+          </div>
+        </li>
+        <li class="coffee">
+          <img class="coffee__image" src="assets/images/coffee-danche.webp" alt="Bag of Danche coffee" width="254" height="193">
+          <div>
+            <h3 class="coffee__name">Danche</h3>
+            <p>Ethiopian hand-harvested blend densely packed with vibrant fruit notes.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Why choose us -->
+    <section class="why container" aria-labelledby="why-title">
+      <div class="why__inner">
+        <div class="why__intro">
+          <h2 class="why__title" id="why-title">Why choose us?</h2>
+          <p class="why__text">
+            A large part of our role is choosing which particular coffees will be featured in our
+            range. This means working closely with the best coffee growers to give you a more
+            impactful experience on every level.
+          </p>
+        </div>
+
+        <ul class="why__list">
+          <li class="benefit">
+            <img class="benefit__icon" src="assets/icons/coffee-bean.svg" alt="" width="71" height="72">
+            <div>
+              <h3 class="benefit__title">Best quality</h3>
+              <p>Discover an endless variety of the world’s best artisan coffee from each of our roasters.</p>
+            </div>
+          </li>
+          <li class="benefit">
+            <img class="benefit__icon" src="assets/icons/gift.svg" alt="" width="72" height="72">
+            <div>
+              <h3 class="benefit__title">Exclusive benefits</h3>
+              <p>Special offers and swag when you subscribe, including 30% off your first shipment.</p>
+            </div>
+          </li>
+          <li class="benefit">
+            <img class="benefit__icon benefit__icon--wide" src="assets/icons/truck.svg" alt="" width="72" height="72">
+            <div>
+              <h3 class="benefit__title">Free shipping</h3>
+              <p>We cover the cost and coffee is delivered fast. Peak freshness: guaranteed.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how home-inner" aria-labelledby="how-title">
+      <h2 class="how__title" id="how-title">How it works</h2>
+
+      <ol class="how__list">
+        <li class="step">
+          <span class="step__number" aria-hidden="true">01</span>
+          <h3 class="step__title">Pick your <br>coffee</h3>
+          <p>
+            Select from our evolving range of artisan coffees. Our beans are ethically sourced and
+            we pay fair prices for them. There are new coffees in all profiles every month for you
+            to try out.
+          </p>
+        </li>
+        <li class="step">
+          <span class="step__number" aria-hidden="true">02</span>
+          <h3 class="step__title">Choose the frequency</h3>
+          <p>
+            Customize your order frequency, quantity, even your roast style and grind type. Pause,
+            skip or cancel your subscription with no commitment through our online portal.
+          </p>
+        </li>
+        <li class="step">
+          <span class="step__number" aria-hidden="true">03</span>
+          <h3 class="step__title">Receive and enjoy!</h3>
+          <p>
+            We ship your package within 48 hours, freshly roasted. Sit back and enjoy award-winning
+            world-class coffees curated to provide a distinct tasting experience.
+          </p>
+        </li>
+      </ol>
+
+      <a class="btn" href="create-plan.html">Create your plan</a>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="site-footer__inner">
+      <a class="site-footer__logo" href="index.html">
+        <img src="assets/icons/logo-light.svg" alt="Coffeeroasters home" width="237" height="24">
+      </a>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-nav__list">
+          <li><a class="footer-nav__link" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="footer-nav__link" href="about.html">About Us</a></li>
+          <li><a class="footer-nav__link" href="create-plan.html">Create Your Plan</a></li>
+        </ul>
+      </nav>
+
+      <ul class="social-list">
+          <li>
+            <a class="social-list__link" href="https://www.facebook.com/" aria-label="Facebook">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M18.896 0L1.104 0C0.494 0 0 0.494 0 1.104L0 18.897C0 19.506 0.494 20 1.104 20L10.683 20L10.683 12.255L8.077 12.255L8.077 9.237L10.683 9.237L10.683 7.011C10.683 4.428 12.261 3.021 14.566 3.021C15.67 3.021 16.618 3.103 16.895 3.14L16.895 5.84L15.297 5.841C14.043 5.841 13.801 6.437 13.801 7.31L13.801 9.238L16.79 9.238L16.401 12.256L13.801 12.256L13.801 20L18.897 20C19.506 20 20 19.506 20 18.896L20 1.104C20 0.494 19.506 0 18.896 0Z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-list__link" href="https://www.twitter.com/" aria-label="Twitter">
+              <svg viewBox="0 0 20 16.253" fill="currentColor" aria-hidden="true">
+                <path d="M20 1.924C19.264 2.251 18.473 2.471 17.643 2.57C18.491 2.063 19.142 1.258 19.448 0.3C18.655 0.77 17.777 1.112 16.842 1.296C16.094 0.498 15.027 0 13.847 0C11.197 0 9.251 2.472 9.849 5.038C6.44 4.867 3.417 3.233 1.392 0.751C0.318 2.595 0.835 5.008 2.662 6.229C1.99 6.207 1.357 6.023 0.804 5.716C0.759 7.617 2.122 9.395 4.095 9.791C3.517 9.948 2.885 9.984 2.242 9.861C2.763 11.491 4.278 12.677 6.075 12.71C4.35 14.063 2.177 14.667 0 14.41C1.816 15.574 3.973 16.253 6.29 16.253C13.908 16.253 18.212 9.819 17.952 4.048C18.754 3.469 19.45 2.747 20 1.924Z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-list__link" href="https://www.instagram.com/" aria-label="Instagram">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M10 0C12.716 0 13.057 0.011 14.124 0.061C17.759 0.227 19.777 2.25 19.94 5.878C19.989 6.944 20 7.285 20 10C20 12.716 19.989 13.057 19.939 14.123C19.775 17.758 17.751 19.774 14.123 19.94C13.057 19.989 12.716 20 10 20C7.284 20 6.944 19.989 5.877 19.94C2.242 19.774 0.226 17.755 0.06 14.123C0.011 13.057 0 12.716 0 10C0 7.284 0.011 6.944 0.061 5.877C0.227 2.242 2.246 0.226 5.878 0.06C6.944 0.011 7.285 0 10 0ZM10 1.803C7.33 1.803 7.014 1.813 5.959 1.86C3.247 1.984 1.985 3.27 1.86 5.959C1.813 7.014 1.802 7.33 1.802 10C1.802 12.671 1.812 12.987 1.86 14.041C1.984 16.725 3.243 18.016 5.959 18.141C7.013 18.189 7.33 18.199 10 18.199C12.672 18.199 12.987 18.189 14.042 18.141C16.754 18.017 18.016 16.729 18.141 14.042C18.188 12.988 18.198 12.672 18.198 10.001C18.198 7.331 18.189 7.014 18.141 5.96C18.017 3.27 16.752 1.985 14.042 1.861C13.251 1.825 12.875 1.81 11.609 1.805L10 1.803ZM10 4.865C12.836 4.865 15.135 7.164 15.135 10C15.135 12.837 12.836 15.136 10 15.136C7.164 15.136 4.865 12.836 4.865 10C4.865 7.164 7.164 4.865 10 4.865ZM10 6.667C8.159 6.667 6.667 8.159 6.667 10C6.667 11.842 8.159 13.333 10 13.333C11.841 13.333 13.333 11.842 13.333 10C13.333 8.159 11.841 6.667 10 6.667ZM15.339 3.463C16.001 3.463 16.537 4 16.537 4.662C16.537 5.324 16.001 5.862 15.339 5.862C14.676 5.862 14.138 5.325 14.138 4.662C14.138 4 14.676 3.463 15.339 3.463Z"/>
+              </svg>
+            </a>
+          </li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
